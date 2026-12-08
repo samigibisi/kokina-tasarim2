@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seni Çok Özledim ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, #35101e 0%, #170812 55%, #050306 100%);
+  font-family: Georgia, serif;
+  color: white;
+}
+
+.scene {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#d99ba9 1px, transparent 1px);
+  background-size: 75px 75px, 115px 115px;
+  background-position: 0 0, 35px 40px;
+  opacity: .25;
+  animation: stars 12s linear infinite;
+}
+
+@keyframes stars {
+  to { background-position: 75px 75px, 150px 155px; }
+}
+
+.content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  width: 100%;
+  padding: 15px;
+}
+
+.top {
+  font-size: 12px;
+  letter-spacing: 8px;
+  color: #d7aab1;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 65px);
+  font-weight: normal;
+  letter-spacing: 3px;
+  color: #fff1eb;
+  text-shadow: 0 0 20px #e85b78, 0 0 50px #a42b4a;
+  animation: titleGlow 3s infinite alternate;
+}
+
+@keyframes titleGlow {
+  to { text-shadow: 0 0 30px #ff8da5, 0 0 75px #b82c52; }
+}
+
+.subtitle {
+  margin-top: 12px;
+  color: #d7abb0;
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+.main-flower {
+  width: min(85vw, 480px);
+  height: min(58vh, 430px);
+  margin: 5px auto 0;
+  display: block;
+  filter: drop-shadow(0 0 25px #a82749);
+  animation: flowerAppear 2.5s ease both;
+}
+
+@keyframes flowerAppear {
+  from { opacity: 0; transform: scale(.65) translateY(40px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.branch {
+  fill: none;
+  stroke: #957046;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.leaf {
+  fill: #28623c;
+  stroke: #73976c;
+  stroke-width: 1.5;
+}
+
+.leaf2 { fill: #46794a; }
+
+.berry {
+  fill: url(#berry);
+  stroke: #740c25;
+  stroke-width: 1.5;
+}
+
+.shine {
+  fill: #ffb0a9;
+  opacity: .75;
+}
+
+/* Güllerin animasyonu */
+
+.rose {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  animation: roseFly var(--duration) linear var(--delay) infinite;
+  left: var(--x);
+  top: var(--y);
+}
+
+.rose svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 12px #fff);
+  animation: roseRotate var(--duration) linear infinite;
+}
+
+@keyframes roseFly {
+  0% {
+    transform: translate(var(--start-x), var(--start-y)) scale(.3);
+    opacity: 0;
+  }
+  15% { opacity: .95; }
+  75% { opacity: .85; }
+  100% {
+    transform: translate(var(--end-x), var(--end-y)) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes roseRotate {
+  to { rotate: 360deg; }
+}
+
+.heart {
+  color: #ef6680;
+  font-size: 26px;
+  margin-top: 12px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.3); }
+}
+
+.languages {
+  margin-top: 14px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  line-height: 2.2;
+  color: #c99da8;
+  opacity: .85;
+}
+
+.snow {
+  position: absolute;
+  color: white;
+  pointer-events: none;
+  animation: snowFall linear infinite;
+  z-index: 1;
+}
+
+@keyframes snowFall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+@media(max-height:650px) {
+  .main-flower { height: 48vh; }
+  .languages { margin-top: 5px; }
+  .subtitle { margin-top: 5px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+<div class="stars"></div>
+
+<div class="content">
+
+<div class="top">FROM MY HEART</div>
+
+<h1>Seni Çok Özledim</h1>
+
+<div class="subtitle">
+Dünyanın neresinde olursan ol...
+</div>
+
+<!-- ORTADAKİ KOKİNA -->
+<svg class="main-flower" viewBox="0 0 500 460">
+
+<defs>
+<radialGradient id="berry">
+<stop stop-color="#ffaaa5"/>
+<stop offset=".4" stop-color="#e91f45"/>
+<stop offset="1" stop-color="#79001d"/>
+</radialGradient>
+</defs>
+
+<!-- Kokina dalları -->
+<g class="branch">
+<path d="M250 425 Q120 220 55 70"/>
+<path d="M250 425 Q380 220 445 70"/>
+<path d="M250 425 Q250 190 250 20"/>
+<path d="M250 425 Q100 330 15 220"/>
+<path d="M250 425 Q400 330 485 220"/>
+<path d="M250 425 Q170 250 145 60"/>
+<path d="M250 425 Q330 250 355 60"/>
+<path d="M250 425 Q150 360 90 320"/>
+<path d="M250 425 Q350 360 410 320"/>
+</g>
+
+<!-- Kokina yaprakları -->
+<g class="leaf">
+<path d="M55 70 Q0 20 25 0 Q90 15 55 70"/>
+<path d="M55 70 Q110 10 145 45 Q120 85 55 70"/>
+<path d="M445 70 Q400 10 450 0 Q490 35 445 70"/>
+<path d="M445 70 Q475 20 500 55 Q490 90 445 70"/>
+<path d="M250 20 Q200 -20 220 0 Q280 0 250 20"/>
+<path d="M250 20 Q300 -20 325 15 Q290 45 250 20"/>
+<path d="M15 220 Q-15 160 10 135 Q55 180 15 220"/>
+<path d="M485 220 Q455 160 490 135 Q520 180 485 220"/>
+<path d="M145 60 Q95 10 120 0 Q175 5 145 60"/>
+<path d="M355 60 Q325 0 375 0 Q405 30 355 60"/>
+<path d="M90 320 Q30 260 65 245 Q115 280 90 320"/>
+<path d="M410 320 Q385 260 435 245 Q465 285 410 320"/>
+</g>
+
+<g class="leaf2">
+<path d="M120 180 Q65 130 95 100 Q150 135 120 180"/>
+<path d="M380 180 Q350 120 405 100 Q430 150 380 180"/>
+<path d="M180 290 Q120 230 155 210 Q210 245 180 290"/>
+<path d="M320 290 Q290 230 345 210 Q375 255 320 290"/>
+<path d="M210 365 Q155 320 185 290 Q235 320 210 365"/>
+<path d="M290 365 Q270 310 320 290 Q345 335 290 365"/>
+</g>
+
+<!-- Kırmızı meyveler -->
+<g class="berry">
+<circle cx="75" cy="105" r="20"/>
+<circle cx="105" cy="125" r="19"/>
+<circle cx="55" cy="145" r="18"/>
+<circle cx="140" cy="85" r="18"/>
+
+<circle cx="425" cy="105" r="20"/>
+<circle cx="395" cy="125" r="19"/>
+<circle cx="445" cy="145" r="18"/>
+<circle cx="360" cy="85" r="18"/>
+
+<circle cx="225" cy="65" r="20"/>
+<circle cx="265" cy="80" r="20"/>
+<circle cx="245" cy="110" r="19"/>
+<circle cx="290" cy="45" r="17"/>
+
+<circle cx="35" cy="230" r="20"/>
+<circle cx="70" cy="255" r="20"/>
+<circle cx="15" cy="275" r="17"/>
+
+<circle cx="465" cy="230" r="20"/>
+<circle cx="430" cy="255" r="20"/>
+<circle cx="485" cy="275" r="17"/>
+
+<circle cx="165" cy="190" r="20"/>
+<circle cx="200" cy="215" r="21"/>
+<circle cx="335" cy="190" r="20"/>
+<circle cx="300" cy="215" r="21"/>
+
+<circle cx="155" cy="315" r="19"/>
+<circle cx="195" cy="340" r="21"/>
+<circle cx="240" cy="320" r="20"/>
+<circle cx="270" cy="350" r="20"/>
+<circle cx="315" cy="320" r="20"/>
+<circle cx="350" cy="340" r="21"/>
+</g>
+
+<!-- Meyve parıltıları -->
+<g class="shine">
+<circle cx="69" cy="99" r="5"/>
+<circle cx="99" cy="119" r="5"/>
+<circle cx="419" cy="99" r="5"/>
+<circle cx="389" cy="119" r="5"/>
+<circle cx="219" cy="59" r="5"/>
+<circle cx="259" cy="74" r="5"/>
+<circle cx="159" cy="309" r="5"/>
+<circle cx="234" cy="314" r="5"/>
+<circle cx="309" cy="314" r="5"/>
+</g>
+
+<!-- Altın renkli bağ -->
+<path d="M220 400 Q250 420 280 400" fill="none" stroke="#d7ad7c" stroke-width="7" stroke-linecap="round"/>
+
+</svg>
+
+<div class="heart">♥</div>
+
+<div class="languages">
+I MISS YOU • TE EXTRAÑO • ICH VERMISSE DICH<br>
+TU ME MANQUES • MI MANCHI • 会いたい
+</div>
+
+</div>
+</div>
+
+<script>
+
+// Beyaz gül SVG'si
+function makeRose() {
+  return `
+  <svg viewBox="0 0 100 100">
+    <defs>
+      <radialGradient id="whiteRose">
+        <stop offset="0%" stop-color="#fff"/>
+        <stop offset="65%" stop-color="#fffaf2"/>
+        <stop offset="100%" stop-color="#d9c9ce"/>
+      </radialGradient>
+    </defs>
+    <g fill="url(#whiteRose)" stroke="#d9c9d4" stroke-width="1">
+      <ellipse cx="50" cy="27" rx="19" ry="28"/>
+      <ellipse cx="50" cy="73" rx="19" ry="28"/>
+      <ellipse cx="27" cy="50" rx="28" ry="19"/>
+      <ellipse cx="73" cy="50" rx="28" ry="19"/>
+      <ellipse cx="34" cy="34" rx="22" ry="25" transform="rotate(-40 34 34)"/>
+      <ellipse cx="66" cy="34" rx="22" ry="25" transform="rotate(40 66 34)"/>
+      <ellipse cx="50" cy="50" rx="20" ry="20"/>
+    </g>
+    <path d="M40 50 Q30 34 48 31 Q66 32 58 48 Q55 60 44 58 Q35 54 45 44"
+      fill="none" stroke="#d3b9bd" stroke-width="3"/>
+    <circle cx="47" cy="44" r="4" fill="#f0e0d9"/>
+  </svg>`;
+}
+
+// Her taraftan beyaz güller
+function createRose() {
+  const rose = document.createElement("div");
+  rose.className = "rose";
+  rose.innerHTML = makeRose();
+
+  const side = Math.floor(Math.random() * 4);
+
+  let x, y, sx, sy, ex, ey;
+
+  if(side === 0) {
+    x = Math.random()*100+"%"; y = "-10%";
+    sx = "0px"; sy = "-30px";
+    ex = (Math.random()*180-90)+"px";
+    ey = "110vh";
+  } else if(side === 1) {
+    x = "105%"; y = Math.random()*100+"%";
+    sx = "30px"; sy = "0px";
+    ex = "-110vw"; ey = (Math.random()*150-75)+"px";
+  } else if(side === 2) {
+    x = Math.random()*100+"%"; y = "105%";
+    sx = "0px"; sy = "30px";
+    ex = (Math.random()*180-90)+"px";
+    ey = "-110vh";
+  } else {
+    x = "-10%"; y = Math.random()*100+"%";
+    sx = "-30px"; sy = "0px";
+    ex = "110vw"; ey = (Math.random()*150-75)+"px";
+  }
+
+  const duration = 9 + Math.random()*9;
+
+  rose.style.setProperty("--x",x);
+  rose.style.setProperty("--y",y);
+  rose.style.setProperty("--start-x",sx);
+  rose.style.setProperty("--start-y",sy);
+  rose.style.setProperty("--end-x",ex);
+  rose.style.setProperty("--end-y",ey);
+  rose.style.setProperty("--size",(25+Math.random()*45)+"px");
+  rose.style.setProperty("--duration",duration+"s");
+  rose.style.setProperty("--delay",(-Math.random()*duration)+"s");
+
+  document.querySelector(".scene").appendChild(rose);
+}
+
+for(let i=0;i<32;i++) createRose();
+
+// Kar ve küçük parıltılar
+for(let i=0;i<45;i++){
+  const snow=document.createElement("div");
+  snow.className="snow";
+  snow.textContent="✦";
+  snow.style.left=Math.random()*100+"%";
+  snow.style.top="-15px";
+  snow.style.fontSize=(5+Math.random()*10)+"px";
+  snow.style.animationDuration=(6+Math.random()*10)+"s";
+  snow.style.animationDelay=(-Math.random()*15)+"s";
+  document.querySelector(".scene").appendChild(snow);
+}
+
+</script>
+
+</body>
+</html>
+
